@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Industrial Maintenance Awareness</title>
+
+    <link rel="stylesheet" href="style.css">
+     <script src="script.js"></script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            <i class="fa-solid fa-industry"></i>
+            Industrial Maintenance
+        </div>
+        <button onclick="toggleTheme()" id="themeToggle">
+    🌙
+</button>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#types">Types</a></li>
+            <li><a href="#activities">Activities</a></li>
+            <li><a href="#search">Search</a></li>
+            <li><a href="#machines3d">Machines</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        
+
+    </nav>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="gear gear1">
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+        <div class="gear gear2">
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+        <div class="gear gear3">
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+        <div class="gear gear4">
+            <i class="fa-solid fa-gear"></i>
+        </div>
+
+        <div class="hero-content">
+
+            <h1>
+                Industrial Maintenance Awareness
+            </h1>
+
+            <p>
+                Preventing failures before they happen.
+            </p>
+
+            <a href="#search" class="btn">
+                Explore Maintenance
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- SEARCH SECTION -->
+
+ <!-- SEARCH SECTION -->
+
+<section id="search" class="search-section">
+
+    <h2 class="section-title">
+        Machine Maintenance Search
+    </h2>
+
+    <div class="search-box">
+
+        <input
+        type="text"
+        id="searchInput"
+        placeholder="Search machine name...">
+
+        <button onclick="searchMachine()">
+            Search
+        </button>
+
+    </div>
+
+    <div id="resultBox" class="result-box">
+
+        <h3>
+            Machine Information
+        </h3>
+
+        <p>
+            Search:
+            motor, pump,
+            boiler, compressor
+        </p>
+
+    </div>
+
+</section>
+    <!-- TYPES -->
+
+    <section id="types" class="types">
+
+        <h2 class="section-title">
+            Types of Maintenance
+        </h2>
+
+        <div class="type-container">
+
+            <div class="type-card" onclick="showTypeInfo('preventive')" style="cursor: pointer;">
+
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+
+                <h3>Preventive Maintenance</h3>
+
+                <p>
+                    Regular servicing to avoid machine failure.
+                </p>
+
+            </div>
+
+            <div class="type-card" onclick="showTypeInfo('predictive')" style="cursor: pointer;">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <h3>Predictive Maintenance</h3>
+
+                <p>
+                    Monitoring equipment to predict faults.
+                </p>
+
+            </div>
+
+            <div class="type-card" onclick="showTypeInfo('corrective')" style="cursor: pointer;">
+
+                <i class="fa-solid fa-gears"></i>
+
+                <h3>Corrective Maintenance</h3>
+
+                <p>
+                    Repairing faults after detection.
+                </p>
+
+            </div>
+
+            <div class="type-card" onclick="showTypeInfo('breakdown')" style="cursor: pointer;">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <h3>Breakdown Maintenance</h3>
+
+                <p>
+                    Maintenance after complete failure.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MAINTENANCE INFO MODAL -->
+    <div id="infoModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTypeInfo()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalInfo"></div>
+        </div>
+    </div>
+
+
+    <!-- ACTIVITIES -->
+
+    <section id="activities" class="activities">
+
+        <h2 class="section-title">
+            Maintenance Activities
+        </h2>
+
+        <div class="activities-container">
+
+            <div class="activity-card" onclick="showActivityInfo('lubrication')" style="cursor: pointer;">
+                <i class="fa-solid fa-oil-can"></i>
+                <h3>Lubrication</h3>
+                <p>Reduces friction and wear.</p>
+            </div>
+
+            <div class="activity-card" onclick="showActivityInfo('inspection')" style="cursor: pointer;">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <h3>Inspection</h3>
+                <p>Detects machine faults early.</p>
+            </div>
+
+            <div class="activity-card" onclick="showActivityInfo('cleaning')" style="cursor: pointer;">
+                <i class="fa-solid fa-soap"></i>
+                <h3>Cleaning</h3>
+                <p>Improves efficiency and performance.</p>
+            </div>
+
+            <div class="activity-card" onclick="showActivityInfo('alignment')" style="cursor: pointer;">
+                <i class="fa-solid fa-screwdriver"></i>
+                <h3>Alignment</h3>
+                <p>Reduces vibration and damage.</p>
+            </div>
+
+            <div class="activity-card" onclick="showActivityInfo('replacement')" style="cursor: pointer;">
+                <i class="fa-solid fa-gears"></i>
+                <h3>Replacement</h3>
+                <p>Replacing damaged components.</p>
+            </div>
+
+            <div class="activity-card" onclick="showActivityInfo('safetycheck')" style="cursor: pointer;">
+                <i class="fa-solid fa-helmet-safety"></i>
+                <h3>Safety Check</h3>
+                <p>Prevents accidents during maintenance.</p>
+            </div>
+
+        </div>
+
+    </section>
+<body>
+
+    <!-- Your existing sections -->
+<h1 class="gallery-heading">Lab Visit</h1>
+    
+    <!-- ADD IMAGE CODE HERE -->
+    <section class="image-section">
+        <div class="image-container">
+            <img src="image1.jpg.png" alt="Image 1">
+        </div>
+
+        <div class="image-container">
+            <img src="image2.jpg.png" alt="Image 2">
+        </div>
+    </section>
+
+
+</body>
+
+    <!-- CONTACT -->
+
+    <section id="contact" class="contact">
+
+        <h2 class="section-title">
+            Contact Us
+        </h2>
+
+        <form>
+
+            <input type="text" placeholder="Enter Your Name">
+
+            <input type="email" placeholder="Enter Your Email">
+
+            <textarea placeholder="Your Feedback"></textarea>
+
+            <button type="submit">
+                Submit
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ABOUT PROJECT -->
+
+   <!-- ABOUT PROJECT SECTION -->
+
+<section class="about-project">
+
+    <div class="about-container">
+
+        <h2>
+            About the Project
+        </h2>
+
+        <p>
+            This website is developed as a part of the
+            Continuous Internal Assessment (CIA)
+            activity under the course
+            “IT For Engineers (ESIT119)”
+            by the students of First Year
+            Mechanical Engineering,
+            Department of Mechanical Engineering,
+            Sanjivani College of Engineering,
+            Kopargaon.
+
+            The project is created for educational
+            and learning purposes using web
+            technologies such as HTML, CSS,
+            and JavaScript.
+
+            The objective of this activity is to
+            enhance technical knowledge,
+            creativity, and practical web
+            development skills through
+            engineering-based applications
+            and digital presentation.
+        </p>
+
+
+        <!-- GROUP INFORMATION -->
+
+        <h3>
+            Group Information
+        </h3>
+
+        <table class="info-table">
+
+            <tr>
+                <th>Group Information</th>
+                <th>Details</th>
+            </tr>
+
+            <tr>
+                <td>Project Title</td>
+                <td>Industrial Maintenance Awareness System</td>
+            </tr>
+
+            <tr>
+                <td>Group Name / Number</td>
+                <td> MECH MAINTENANCE HUB</td>
+            </tr>
+
+            <tr>
+                <td>Faculty Guide</td>
+                <td>MR.J.B.ASHTEKAR</td>
+            </tr>
+             <tr>
+                <td>Faculty LindedIn</td>
+                <td style="color:white ;"><a href=" https://in.linkedin.com/in/jaydeep-ashtekar-6a54a1196"
+            target="_blank">
+
+            View Profile</td>
+            </tr>
+
+            <tr>
+                <td>Department</td>
+                <td>Mechanical Engineering</td>
+            </tr>
+
+            <tr>
+                <td>Academic Year</td>
+                <td>2025–26</td>
+            </tr>
+
+            <tr>
+                <td>College Name</td>
+                <td>
+                    Sanjivani College of Engineering,
+                    Kopargaon
+                </td>
+            </tr>
+
+        </table>
+
+
+        <!-- GROUP MEMBERS -->
+
+       <!-- GROUP MEMBERS -->
+
+<h3 class="members-title">
+    Group Members
+</h3>
+
+<table class="members-table">
+
+    <tr>
+
+        <th>Sr. No.</th>
+
+        <th>Name of Student</th>
+
+        <th>Roll No.</th>
+
+        <th>LinkedIn Profile</th>
+
+    </tr>
+
+    <tr>
+
+        <td>1</td>
+
+        <td>Rutika Aware</td>
+
+        <td>108</td>
+
+        <td>
+            <a href="https://www.linkedin.com/in/rutika-aware-517936387?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank">
+
+            View Profile
+
+            </a>
+        </td>
+
+    </tr>
+
+    <tr>
+
+        <td>2</td>
+
+        <td>Vedant Chavan</td>
+
+        <td>110</td>
+
+        <td>
+            <a href="https://www.linkedin.com/in/vedant-chavan-a44a223b8?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank">
+
+            View Profile
+
+            </a>
+        </td>
+
+    </tr>
+
+    <tr>
+
+        <td>3</td>
+
+        <td>Sampada Kaduskar</td>
+
+        <td>111</td>
+
+        <td>
+            <a href="https://www.linkedin.com/mwlite/profile/me?trk=p_mwlite_feed-secondary_nav"
+            target="_blank">
+             View Profile
+            
+        </td>
+
+    </tr>
+
+    <tr>
+
+        <td>4</td>
+
+        <td>Sumit Ghate</td>
+
+        <td>114</td>
+
+        <td>
+            <a href="https://www.linkedin.com/in/sumit-ghate-2b4798397?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+            target="_blank">
+
+            View Profile
+
+            </a>
+        </td>
+
+    </tr>
+
+    <tr>
+
+        <td>5</td>
+
+        <td>Shreyash Gawali</td>
+
+        <td>115</td>
+
+        <td>
+            <a href="https://www.linkedin.com/in/shreyash-gavali-0166483b8?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+            target="_blank">
+
+            View Profile
+
+            </a>
+        </td>
+
+    </tr>
+
+</table>
+
+           
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Industrial Maintenance Awareness
+        </p>
+
+    </footer>
+
+
+    
+<script src="script.js"></script>
+</body>
+</html>
